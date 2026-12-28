@@ -4,7 +4,7 @@ def read_local_file(filename):
 
     with open(filename) as file:
         for line in file:
-            line = line.replace("\n", "")
+            line = line.strip()
             if line != "":
                 recipe_details.append(line)
 
@@ -14,13 +14,16 @@ def read_local_file(filename):
 def search_by_name(filename: str, word: str):
     recipe_details = read_local_file(filename)
 
-    recipe_name = []
-
+    recipe_names = []
     for i in recipe_details:
-        if word.lower() in i.lower():
-            recipe_name.append(i)
-    
-    return recipe_name
+        if i[0].isupper():
+            recipe_names.append(i)
+   
+    present_words = []
+    for j in recipe_names:
+        if word.lower() in j.lower():
+            present_words.append(j)        
+    return present_words
 
 # Function 3: search for recipe prep time
 def search_by_time(filename: str, prep_time: int):
@@ -67,7 +70,7 @@ if __name__ == "__main__":
     for recipe in found_recipes:
         print(recipe)
     print()
-    found_recipes = search_by_time("recipes1.txt", 20)
+    found_recipes = search_by_time("recipes2.txt", 20)
 
     for recipe in found_recipes:
         print(recipe)
