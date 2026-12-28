@@ -36,15 +36,34 @@ def search_by_time(filename: str, prep_time: int):
 
     for k, v in recipe_prep_items.items():
         if v <= prep_time:
+            results.append(f"{k}, preparation time {v} min")
+
+    return results
+
+# Function 4: search for ingredients in recipe and return recipe and prep time
+def search_by_ingredient(filename: str, ingredient: str):
+    recipe_details = read_local_file(filename)
+
+    recipe_prep_items = {}
+    results = []
+
+    for i in recipe_details:
+        if i.isdigit() == True:
+            recipe_prep_items[recipe_details[recipe_details.index(i) - 1]] = int(i)
+    print(recipe_prep_items)
+
+    for k, v in recipe_prep_items.items():
+        if v <= prep_time:
             results.append(f"{k}, preparation time in {v} min")
 
     return results
 
+
 if __name__ == "__main__":
 #    print(read_local_file("recipes1.txt"))
 #    print(read_local_file("recipes2.txt"))
-
-    found_recipes = search_by_name("recipes1.txt", "cake")
+    found_recipes = search_by_name("recipes2.txt", "oat")
+    #search_by_name("recipes1.txt", "cake")
     for recipe in found_recipes:
         print(recipe)
     print()
